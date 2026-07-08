@@ -103,7 +103,13 @@ export default function PreviewPage() {
     return (
       <div className="h-screen w-screen flex flex-col items-center justify-center bg-[#1e2e1f]">
         <div className="text-slate-400 text-lg font-semibold mb-2">Workspace not found</div>
-        <p className="text-slate-500 text-sm">The workspace you are looking for does not exist or could not be loaded.</p>
+        <p className="text-slate-500 text-sm mb-4">The workspace you are looking for does not exist or could not be loaded.</p>
+        <Link
+          to={EDITOR_PATH}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-sm font-medium bg-indigo-600 text-indigo-100 hover:bg-indigo-500 transition-colors"
+        >
+          Go to Editor
+        </Link>
       </div>
     );
   }

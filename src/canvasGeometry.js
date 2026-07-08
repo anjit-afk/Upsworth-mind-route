@@ -1,5 +1,5 @@
-const MAX_CARD_WIDTH = 600;
-const MAX_CARD_HEIGHT = 800;
+export const MAX_CARD_WIDTH = 600;
+export const MAX_CARD_HEIGHT = 800;
 
 /**
  * Compute dimensions (width, height) for a node card based on its title and content length.

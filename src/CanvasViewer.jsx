@@ -1,7 +1,7 @@
 import React, { useState, useRef, useCallback } from 'react';
 import THEMES from './themes';
 import MarkdownRenderer from './MarkdownRenderer.jsx';
-import { getNodeDimensions, drawCurve } from './canvasGeometry';
+import { getNodeDimensions, drawCurve, MAX_CARD_HEIGHT } from './canvasGeometry';
 
 const MARKDOWN_ZOOM_THRESHOLD = 0.6;
 
