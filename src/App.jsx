@@ -49,6 +49,7 @@ import {
   loadUserMeta
 } from './persistenceService';
 import THEMES from './themes';
+import { getNodeDimensions, drawCurve } from './canvasGeometry';
 
 // --- Password Hashing Helper ---
 const hashPassword = async (password) => {
@@ -461,25 +462,6 @@ export default function WorkflowApp() {
       y: (e.clientY - rect.top - transform.y) / transform.scale 
     };
   }, [transform]);
-
-  // --- Node Dimensions Helper ---
-  const getNodeDimensions = useCallback((node) => {
-    const titleLen = (node.title || '').length;
-    const content = node.content || '';
-    const contentLen = content.length;
-    const newlineCount = (content.match(/\n/g) || []).length;
-    const totalLen = titleLen + contentLen;
-    let width = 180 + Math.min(200, totalLen * 1.2);
-    // Multi-line content needs more width to display properly
-    if (newlineCount > 0) {
-      width = Math.max(width, 220 + newlineCount * 20);
-    }
-    width = Math.max(180, Math.min(MAX_CARD_WIDTH, width));
-    // Height grows with content but caps at MAX_CARD_HEIGHT
-    let height = 60 + Math.min(740, contentLen * 0.3 + newlineCount * 18);
-    height = Math.max(60, Math.min(MAX_CARD_HEIGHT, height));
-    return { width, height };
-  }, []);
 
   // --- Zoom Helpers ---
   const handleZoom = useCallback((delta) => {
@@ -3075,6 +3057,9 @@ export default function WorkflowApp() {
       setPasswordEnabled(!!newPass);
     }
 
+    // Invalidate trusted device flag so the new password must be re-entered
+    localStorage.removeItem('cm-trusted-' + editingProjectId);
+
     setProjectError('');
     setProjectPanelMode('dashboard');
     setEditingProjectId(null);
@@ -4945,29 +4930,6 @@ export default function WorkflowApp() {
 
   const clearAllNodes = () => { if (isPreviewMode) return; takeSnapshot(); updateActiveWorkspace(() => ({ nodes: [], edges: [], groups: [] })); setShowConfirmClear(false); };
   const removeEdge = (edgeId) => { if (isPreviewMode) return; takeSnapshot(); updateActiveWorkspace(ws => ({ edges: ws.edges.filter(e => e.id !== edgeId) })); };
-
-  const drawCurve = (x1, y1, x2, y2) => {
-    const dx = x2 - x1;
-    const dy = y2 - y1;
-    const dist = Math.hypot(dx, dy);
-
-    if (dist < 20) {
-      return `M ${x1} ${y1} L ${x2} ${y2}`;
-    }
-
-    const absDx = Math.abs(dx);
-    const offset = dx > 0
-      ? Math.min(absDx * 0.5, Math.max(dist * 0.3, 20))
-      : Math.max(50, dist * 0.4);
-
-    if (dx > 0) {
-      return `M ${x1} ${y1} C ${x1 + offset} ${y1}, ${x2 - offset} ${y2}, ${x2} ${y2}`;
-    } else {
-      const vertOffset = Math.max(Math.abs(dy) * 0.5, 40);
-      const sign = dy >= 0 ? -1 : 1;
-      return `M ${x1} ${y1} C ${x1 + offset} ${y1 + sign * vertOffset}, ${x2 - offset} ${y2 + sign * vertOffset}, ${x2} ${y2}`;
-    }
-  };
 
   // --- Collision Overlap Disperser (Jitter) ---
   const disperseOverlappingNodes = () => {
