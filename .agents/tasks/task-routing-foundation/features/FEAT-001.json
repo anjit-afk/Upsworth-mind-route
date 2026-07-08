@@ -2,7 +2,7 @@
   "id": "FEAT-001",
   "type": "chore",
   "description": "Install react-router-dom, configure Vite for SPA routing (historyApiFallback), set up the router in main.jsx with BrowserRouter, and verify the existing app still renders at the root route. This is the foundation that all subsequent features depend on.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Run `npm install react-router-dom` to add the routing library",
     "Update vite.config.js: change `base` from './' to '/' (required for proper history API routing in development and production)",
@@ -21,5 +21,5 @@
     "Run `npm run build` and confirm exit code 0 with no errors"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "react-router-dom@7.18.1 installed. Build succeeds. Output chunk is large (963KB) but that is pre-existing from the monolithic App.jsx. No test framework to run beyond build verification."
 }
