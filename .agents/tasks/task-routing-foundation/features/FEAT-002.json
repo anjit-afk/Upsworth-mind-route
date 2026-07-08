@@ -1,0 +1,30 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Create a read-only Preview route at /preview/:projectId/:workspaceId that loads workspace data from the persistence layer and renders it using a shared CanvasViewer component extracted from App.jsx. The viewer shows nodes, edges, groups, and images in a non-interactive (view-only) canvas with pan and zoom support. Data is loaded once on mount (manual refresh to get updates).",
+  "status": "in_progress",
+  "steps": [
+    "Create src/CanvasViewer.jsx - a read-only canvas rendering component extracted from App.jsx's canvas rendering logic. It should accept props: { nodes, edges, groups, images, theme (THEMES object) } and render the grid background, transform layer with groups, nodes (with MarkdownRenderer for zoomed-in content), edges (SVG lines), and images. Support pan (pointer drag) and zoom (wheel/pinch). No editing interactions, no context menus, no drag-drop of nodes. Include the THEMES constant (or import it from a new src/themes.js).",
+    "Extract the THEMES constant from App.jsx into a new src/themes.js file and import it in both App.jsx and CanvasViewer.jsx to avoid duplication",
+    "Create src/PreviewPage.jsx - a route component that: (1) reads projectId and workspaceId from URL params via useParams(), (2) calls the persistence layer (hydrateProject or loadWorkspace) to get workspace data, (3) shows a loading state while data loads, (4) shows a 'not found' state if workspace doesn't exist, (5) renders CanvasViewer with the loaded data once ready. Include a minimal header showing the workspace name and a 'Read Only' badge.",
+    "Update src/Router.jsx to add route: /preview/:projectId/:workspaceId -> PreviewPage",
+    "Run `npm run build` to verify everything compiles"
+  ],
+  "acceptance_criteria": [
+    "Navigating to /preview/{projectId}/{workspaceId} loads the workspace data and displays the canvas in read-only mode",
+    "The viewer supports pan (click-drag on background) and zoom (scroll wheel)",
+    "No editing controls are visible - no context menus, no node dragging, no connection drawing",
+    "Nodes render with their correct theme colors and content",
+    "Edges render as lines between connected nodes",
+    "Groups render as colored regions behind their child nodes",
+    "A loading spinner shows while data is being fetched",
+    "A 'workspace not found' message shows for invalid IDs",
+    "npm run build succeeds without errors",
+    "The existing editor (App.jsx) continues to work unchanged at its route"
+  ],
+  "verification": [
+    "Run `npm run build` and confirm exit code 0 with no errors"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
