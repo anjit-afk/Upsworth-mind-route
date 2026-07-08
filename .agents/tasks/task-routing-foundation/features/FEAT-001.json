@@ -1,0 +1,25 @@
+{
+  "id": "FEAT-001",
+  "type": "chore",
+  "description": "Install react-router-dom, configure Vite for SPA routing (historyApiFallback), set up the router in main.jsx with BrowserRouter, and verify the existing app still renders at the root route. This is the foundation that all subsequent features depend on.",
+  "status": "in_progress",
+  "steps": [
+    "Run `npm install react-router-dom` to add the routing library",
+    "Update vite.config.js: change `base` from './' to '/' (required for proper history API routing in development and production)",
+    "Update src/main.jsx to wrap <App /> inside <BrowserRouter> from react-router-dom",
+    "Create src/Router.jsx that defines <Routes> with a single catch-all route rendering <App /> for now (ensures existing behavior is preserved before splitting routes)",
+    "Update src/main.jsx to render <Router /> inside <BrowserRouter> instead of <App /> directly",
+    "Run `npm run build` to verify the project compiles correctly with the new dependency"
+  ],
+  "acceptance_criteria": [
+    "react-router-dom is listed in package.json dependencies",
+    "npm run build succeeds without errors",
+    "The app still renders WorkflowApp at the root URL path",
+    "vite.config.js base is set to '/' for proper SPA routing"
+  ],
+  "verification": [
+    "Run `npm run build` and confirm exit code 0 with no errors"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
