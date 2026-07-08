@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Create a read-only Preview route at /preview/:projectId/:workspaceId that loads workspace data from the persistence layer and renders it using a shared CanvasViewer component extracted from App.jsx. The viewer shows nodes, edges, groups, and images in a non-interactive (view-only) canvas with pan and zoom support. Data is loaded once on mount (manual refresh to get updates).",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Create src/CanvasViewer.jsx - a read-only canvas rendering component extracted from App.jsx's canvas rendering logic. It should accept props: { nodes, edges, groups, images, theme (THEMES object) } and render the grid background, transform layer with groups, nodes (with MarkdownRenderer for zoomed-in content), edges (SVG lines), and images. Support pan (pointer drag) and zoom (wheel/pinch). No editing interactions, no context menus, no drag-drop of nodes. Include the THEMES constant (or import it from a new src/themes.js).",
     "Extract the THEMES constant from App.jsx into a new src/themes.js file and import it in both App.jsx and CanvasViewer.jsx to avoid duplication",
@@ -26,5 +26,5 @@
     "Run `npm run build` and confirm exit code 0 with no errors"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "THEMES extracted to src/themes.js and imported in App.jsx. Build succeeds. CanvasViewer uses simplified read-only rendering (no drag interactions, no context menus, no connection ports). PreviewPage loads data via hydrateProject with fallbacks to loadWorkspace and loadWorkspaceFromFirestore."
 }
