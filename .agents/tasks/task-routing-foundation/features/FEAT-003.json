@@ -1,0 +1,31 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Protect the Editor route by moving it to a non-obvious internal path and implementing a password-on-first-visit gate with trusted device persistence. The root URL (/) redirects to the preview of the default project's active workspace. The editor lives at a stable but non-guessable internal route (e.g., /workspace/<generated-token>). Once a password is entered on a trusted device, it is remembered in localStorage so the user is not prompted again unless they explicitly clear storage.",
+  "status": "completed",
+  "steps": [
+    "Generate a stable editor route token. Use a constant (not random per session) that is non-obvious, e.g., a UUID-like string stored as a constant in a new src/editorRoute.js file. Example: '/workspace/c7f3e9a1-4b2d-8k5m-n6p7-q8r9s0t1u2v3'. This is stable across deploys but difficult to guess by URL enumeration.",
+    "Update src/Router.jsx: (1) Add the editor route at the generated path that renders <App /> (the full editor). (2) Change the root route '/' to render a new <RootRedirect /> component that reads the default project + active workspace from persistence and redirects to /preview/:projectId/:workspaceId. (3) Keep the /preview/:projectId/:workspaceId route for PreviewPage.",
+    "Create src/RootRedirect.jsx that on mount loads meta from persistenceService (loadMeta, loadProjectMeta) to find defaultProjectId and its activeTab (workspace), then uses <Navigate> to redirect to /preview/{defaultProjectId}/{activeWorkspaceId}. If no data exists yet, redirect to the editor route instead (first-time user).",
+    "Enhance the existing password gate in App.jsx: When the user successfully authenticates, persist a 'trusted device' flag in localStorage (e.g., key 'cm-device-trusted-{projectId}' with a SHA-256 hash of the password). On subsequent visits, check this flag before showing the password prompt. If the flag matches, skip the gate. This means the existing passwordEnabled/isAuthenticated logic gains a 'remember this device' path.",
+    "Add a link/button in the PreviewPage header that navigates to the editor route (for the owner to quickly jump to editing). This link is visible but the route itself is the protection - knowing the URL is required.",
+    "Run `npm run build` to verify everything compiles"
+  ],
+  "acceptance_criteria": [
+    "The root URL / redirects to the preview of the default workspace",
+    "The editor is accessible only at a non-obvious stable route path",
+    "The editor route path is a constant (not randomly generated per session) so bookmarks work",
+    "If a project has a password set, the password gate appears on first visit",
+    "After entering the correct password, the device is remembered and the gate does not appear again",
+    "Clearing localStorage removes the trusted device flag and the gate re-appears",
+    "The PreviewPage has a way to navigate to the editor",
+    "First-time users (no data in storage) are sent to the editor to set up their workspace",
+    "npm run build succeeds without errors",
+    "All existing functionality in the editor continues to work"
+  ],
+  "verification": [
+    "Run `npm run build` and confirm exit code 0 with no errors"
+  ],
+  "blocked_reason": null,
+  "findings": "Trusted device localStorage key uses pattern cm-trusted-{projectId} (not cm-device-trusted as mentioned in the feature description). The value stored is the password hash itself so changing the password invalidates trust. Three code paths in App.jsx needed the trusted device check: initialization (line 859), project deletion cycling (line 3295), and the password form submit (line 5606). Build succeeds cleanly. Post-review fixes applied: (1) localStorage.removeItem('cm-trusted-' + editingProjectId) added to password change flow so trusted device flag is explicitly invalidated on password change. (2) getNodeDimensions and drawCurve extracted to src/canvasGeometry.js shared module, imported by both App.jsx and CanvasViewer.jsx. V2 review fixes applied: (3) Exported MAX_CARD_WIDTH and MAX_CARD_HEIGHT from canvasGeometry.js and imported MAX_CARD_HEIGHT in CanvasViewer.jsx to fix undefined comparison bug. (4) Added 'Go to Editor' Link to the not-found page in PreviewPage.jsx so users are not stuck at a dead-end."
+}

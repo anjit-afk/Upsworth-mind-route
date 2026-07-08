@@ -1,0 +1,30 @@
+{
+  "project_type": "React 18 SPA with Vite + TailwindCSS, Firebase backend",
+  "language": "JavaScript (JSX)",
+  "build_system": "Vite via npm scripts",
+  "test_framework": "None configured - no test files exist",
+  "build_command": "npm run build",
+  "test_command": "npm run build (no test runner configured, build success is primary verification)",
+  "verification_instructions": "1. Run npm run build and confirm it succeeds with no errors. 2. Inspect the output for correct route handling (check that vite config supports SPA fallback).",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "cd /projects/sandbox/Upsworth-mind-route && npm install",
+  "environment_constraints": "Open internet available. No test framework. No Docker. Validation via successful Vite build.",
+  "contribution_requirements": "No CONTRIBUTING.md exists. Key constraint: the app is a single monolithic component (App.jsx ~7748 lines). Changes must not break existing functionality.",
+  "key_patterns": "- All app logic lives in src/App.jsx as a single WorkflowApp component. - State-driven navigation (activeTab, viewMode, activeProjectId). - Preview mode is a boolean overlay (isPreviewActive) that blocks mutations. - Password gate: if passwordEnabled && !isAuthenticated, renders a lock screen. - Persistence: localStorage + Firestore with debounced autosave. - Themes (THEMES object) define card/group colors. - Helper functions (computeLayout, getDescendants, isDescendantOf) above the component. - Components: MiniMap, PinPanel, ReminderPanel, FullTaskManager, CardEditorPanel, MarkdownRenderer receive props from App.jsx.",
+  "relevant_files": [
+    "src/App.jsx",
+    "src/main.jsx",
+    "src/persistenceService.js",
+    "src/MiniMap.jsx",
+    "src/PinPanel.jsx",
+    "src/ReminderPanel.jsx",
+    "src/FullTaskManager.jsx",
+    "src/CardEditorPanel.jsx",
+    "src/MarkdownRenderer.jsx",
+    "src/firebase.js",
+    "vite.config.js",
+    "index.html",
+    "package.json"
+  ],
+  "directory_structure": "Flat structure: all source in src/. No subdirectories. index.html at root. Vite config with base: './' and react plugin."
+}

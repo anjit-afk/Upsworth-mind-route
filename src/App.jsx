@@ -48,150 +48,8 @@ import {
   saveUserMeta,
   loadUserMeta
 } from './persistenceService';
-
-// --- Premium Color Themes (10 colors) ---
-const THEMES = {
-  blue: {
-    name: 'Ocean Blue',
-    cardBg: '#bfdbfe',
-    wrapper: 'bg-slate-50 border-blue-200/80 hover:border-blue-400/50',
-    header: 'bg-blue-50/80 border-blue-200',
-    tag: 'bg-blue-100/80 border-blue-300 text-blue-800',
-    port: 'bg-blue-500 hover:bg-blue-400 border-blue-100',
-    text: 'text-blue-900',
-    line: '#3b82f6',
-    border: '#3b82f6',
-    groupBg: 'bg-blue-100/40 border-blue-400/60',
-    groupHeader: 'bg-blue-200/60 border-blue-300/50',
-    glow: 'shadow-[0_0_20px_rgba(59,130,246,0.15)]'
-  },
-  green: {
-    name: 'Fresh Green',
-    cardBg: '#bbf7d0',
-    wrapper: 'bg-emerald-50/20 border-emerald-200/80 hover:border-emerald-400/50',
-    header: 'bg-emerald-50/80 border-emerald-200',
-    tag: 'bg-emerald-100/80 border-emerald-300 text-emerald-800',
-    port: 'bg-emerald-500 hover:bg-emerald-400 border-emerald-100',
-    text: 'text-emerald-900',
-    line: '#10b981',
-    border: '#10b981',
-    groupBg: 'bg-emerald-100/40 border-emerald-400/60',
-    groupHeader: 'bg-emerald-200/60 border-emerald-300/50',
-    glow: 'shadow-[0_0_20px_rgba(16,185,129,0.15)]'
-  },
-  pink: {
-    name: 'Soft Pink',
-    cardBg: '#fbcfe8',
-    wrapper: 'bg-pink-50/20 border-pink-200/80 hover:border-pink-400/50',
-    header: 'bg-pink-50/80 border-pink-200',
-    tag: 'bg-pink-100/80 border-pink-300 text-pink-800',
-    port: 'bg-pink-500 hover:bg-pink-400 border-pink-100',
-    text: 'text-pink-900',
-    line: '#ec4899',
-    border: '#ec4899',
-    groupBg: 'bg-pink-100/40 border-pink-400/60',
-    groupHeader: 'bg-pink-200/60 border-pink-300/50',
-    glow: 'shadow-[0_0_20px_rgba(236,72,153,0.15)]'
-  },
-  yellow: {
-    name: 'Sunny Yellow',
-    cardBg: '#fef08a',
-    wrapper: 'bg-yellow-50/20 border-yellow-200/80 hover:border-yellow-400/50',
-    header: 'bg-yellow-50/80 border-yellow-200',
-    tag: 'bg-yellow-100/80 border-yellow-300 text-yellow-800',
-    port: 'bg-yellow-500 hover:bg-yellow-400 border-yellow-100',
-    text: 'text-yellow-900',
-    line: '#eab308',
-    border: '#eab308',
-    groupBg: 'bg-yellow-100/40 border-yellow-400/60',
-    groupHeader: 'bg-yellow-200/60 border-yellow-300/50',
-    glow: 'shadow-[0_0_20px_rgba(234,179,8,0.15)]'
-  },
-  purple: {
-    name: 'Royal Purple',
-    cardBg: '#e9d5ff',
-    wrapper: 'bg-purple-50/20 border-purple-200/80 hover:border-purple-400/50',
-    header: 'bg-purple-50/80 border-purple-200',
-    tag: 'bg-purple-100/80 border-purple-300 text-purple-800',
-    port: 'bg-purple-500 hover:bg-purple-400 border-purple-100',
-    text: 'text-purple-900',
-    line: '#8b5cf6',
-    border: '#8b5cf6',
-    groupBg: 'bg-purple-100/40 border-purple-400/60',
-    groupHeader: 'bg-purple-200/60 border-purple-300/50',
-    glow: 'shadow-[0_0_20px_rgba(139,92,246,0.15)]'
-  },
-  orange: {
-    name: 'Warm Orange',
-    cardBg: '#fed7aa',
-    wrapper: 'bg-orange-50/20 border-orange-200/80 hover:border-orange-400/50',
-    header: 'bg-orange-50/80 border-orange-200',
-    tag: 'bg-orange-100/80 border-orange-300 text-orange-800',
-    port: 'bg-orange-500 hover:bg-orange-400 border-orange-100',
-    text: 'text-orange-900',
-    line: '#f97316',
-    border: '#f97316',
-    groupBg: 'bg-orange-100/40 border-orange-400/60',
-    groupHeader: 'bg-orange-200/60 border-orange-300/50',
-    glow: 'shadow-[0_0_20px_rgba(249,115,22,0.15)]'
-  },
-  teal: {
-    name: 'Cool Teal',
-    cardBg: '#99f6e4',
-    wrapper: 'bg-teal-50/20 border-teal-200/80 hover:border-teal-400/50',
-    header: 'bg-teal-50/80 border-teal-200',
-    tag: 'bg-teal-100/80 border-teal-300 text-teal-800',
-    port: 'bg-teal-500 hover:bg-teal-400 border-teal-100',
-    text: 'text-teal-900',
-    line: '#14b8a6',
-    border: '#14b8a6',
-    groupBg: 'bg-teal-100/40 border-teal-400/60',
-    groupHeader: 'bg-teal-200/60 border-teal-300/50',
-    glow: 'shadow-[0_0_20px_rgba(20,184,166,0.15)]'
-  },
-  rose: {
-    name: 'Rose Red',
-    cardBg: '#fecdd3',
-    wrapper: 'bg-rose-50/20 border-rose-200/80 hover:border-rose-400/50',
-    header: 'bg-rose-50/80 border-rose-200',
-    tag: 'bg-rose-100/80 border-rose-300 text-rose-800',
-    port: 'bg-rose-500 hover:bg-rose-400 border-rose-100',
-    text: 'text-rose-900',
-    line: '#f43f5e',
-    border: '#f43f5e',
-    groupBg: 'bg-rose-100/40 border-rose-400/60',
-    groupHeader: 'bg-rose-200/60 border-rose-300/50',
-    glow: 'shadow-[0_0_20px_rgba(244,63,94,0.15)]'
-  },
-  indigo: {
-    name: 'Deep Indigo',
-    cardBg: '#c7d2fe',
-    wrapper: 'bg-indigo-50/20 border-indigo-200/80 hover:border-indigo-400/50',
-    header: 'bg-indigo-50/80 border-indigo-200',
-    tag: 'bg-indigo-100/80 border-indigo-300 text-indigo-800',
-    port: 'bg-indigo-500 hover:bg-indigo-400 border-indigo-100',
-    text: 'text-indigo-900',
-    line: '#6366f1',
-    border: '#6366f1',
-    groupBg: 'bg-indigo-100/40 border-indigo-400/60',
-    groupHeader: 'bg-indigo-200/60 border-indigo-300/50',
-    glow: 'shadow-[0_0_20px_rgba(99,102,241,0.15)]'
-  },
-  slate: {
-    name: 'Neutral Slate',
-    cardBg: '#e2e8f0',
-    wrapper: 'bg-slate-50/20 border-slate-200/80 hover:border-slate-400/50',
-    header: 'bg-slate-50/80 border-slate-200',
-    tag: 'bg-slate-100/80 border-slate-300 text-slate-800',
-    port: 'bg-slate-500 hover:bg-slate-400 border-slate-100',
-    text: 'text-slate-900',
-    line: '#64748b',
-    border: '#64748b',
-    groupBg: 'bg-slate-100/40 border-slate-400/60',
-    groupHeader: 'bg-slate-200/60 border-slate-300/50',
-    glow: 'shadow-[0_0_20px_rgba(100,116,139,0.15)]'
-  }
-};
+import THEMES from './themes';
+import { getNodeDimensions, drawCurve } from './canvasGeometry';
 
 // --- Password Hashing Helper ---
 const hashPassword = async (password) => {
@@ -605,25 +463,6 @@ export default function WorkflowApp() {
     };
   }, [transform]);
 
-  // --- Node Dimensions Helper ---
-  const getNodeDimensions = useCallback((node) => {
-    const titleLen = (node.title || '').length;
-    const content = node.content || '';
-    const contentLen = content.length;
-    const newlineCount = (content.match(/\n/g) || []).length;
-    const totalLen = titleLen + contentLen;
-    let width = 180 + Math.min(200, totalLen * 1.2);
-    // Multi-line content needs more width to display properly
-    if (newlineCount > 0) {
-      width = Math.max(width, 220 + newlineCount * 20);
-    }
-    width = Math.max(180, Math.min(MAX_CARD_WIDTH, width));
-    // Height grows with content but caps at MAX_CARD_HEIGHT
-    let height = 60 + Math.min(740, contentLen * 0.3 + newlineCount * 18);
-    height = Math.max(60, Math.min(MAX_CARD_HEIGHT, height));
-    return { width, height };
-  }, []);
-
   // --- Zoom Helpers ---
   const handleZoom = useCallback((delta) => {
     setTransform(prev => ({
@@ -1002,6 +841,15 @@ export default function WorkflowApp() {
           if (!isDefaultProject && activeProj.password) {
             setPasswordEnabled(true);
             setStoredPassword(activeProj.password);
+            // Check trusted device flag - skip password gate if device was previously authenticated
+            try {
+              const trustedHash = localStorage.getItem(`cm-trusted-${activeProj.id}`);
+              if (trustedHash && trustedHash === activeProj.password) {
+                setIsAuthenticated(true);
+              }
+            } catch (err) {
+              // Ignore storage errors
+            }
           }
           // Strip password from default project in storage if present
           const defaultProjIdx = fullyMigrated.findIndex(p => p.id === resolvedDefaultId);
@@ -3209,6 +3057,9 @@ export default function WorkflowApp() {
       setPasswordEnabled(!!newPass);
     }
 
+    // Invalidate trusted device flag so the new password must be re-entered
+    localStorage.removeItem('cm-trusted-' + editingProjectId);
+
     setProjectError('');
     setProjectPanelMode('dashboard');
     setEditingProjectId(null);
@@ -3429,6 +3280,17 @@ export default function WorkflowApp() {
       setStoredPassword(next.password || '');
       setPasswordEnabled(!!next.password);
       setIsAuthenticated(false);
+      // Check trusted device flag - skip password gate if device was previously authenticated
+      if (next.password) {
+        try {
+          const trustedHash = localStorage.getItem(`cm-trusted-${next.id}`);
+          if (trustedHash && trustedHash === next.password) {
+            setIsAuthenticated(true);
+          }
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
       const meta = loadMeta() || { schemaVersion: 2 };
       saveMeta({ ...meta, activeProjectId: next.id });
       if (isFirebaseConfigured()) saveUserMeta({ activeProjectId: next.id, defaultProjectId }).catch(() => {});
@@ -5069,29 +4931,6 @@ export default function WorkflowApp() {
   const clearAllNodes = () => { if (isPreviewMode) return; takeSnapshot(); updateActiveWorkspace(() => ({ nodes: [], edges: [], groups: [] })); setShowConfirmClear(false); };
   const removeEdge = (edgeId) => { if (isPreviewMode) return; takeSnapshot(); updateActiveWorkspace(ws => ({ edges: ws.edges.filter(e => e.id !== edgeId) })); };
 
-  const drawCurve = (x1, y1, x2, y2) => {
-    const dx = x2 - x1;
-    const dy = y2 - y1;
-    const dist = Math.hypot(dx, dy);
-
-    if (dist < 20) {
-      return `M ${x1} ${y1} L ${x2} ${y2}`;
-    }
-
-    const absDx = Math.abs(dx);
-    const offset = dx > 0
-      ? Math.min(absDx * 0.5, Math.max(dist * 0.3, 20))
-      : Math.max(50, dist * 0.4);
-
-    if (dx > 0) {
-      return `M ${x1} ${y1} C ${x1 + offset} ${y1}, ${x2 - offset} ${y2}, ${x2} ${y2}`;
-    } else {
-      const vertOffset = Math.max(Math.abs(dy) * 0.5, 40);
-      const sign = dy >= 0 ? -1 : 1;
-      return `M ${x1} ${y1} C ${x1 + offset} ${y1 + sign * vertOffset}, ${x2 - offset} ${y2 + sign * vertOffset}, ${x2} ${y2}`;
-    }
-  };
-
   // --- Collision Overlap Disperser (Jitter) ---
   const disperseOverlappingNodes = () => {
     takeSnapshot();
@@ -5729,6 +5568,12 @@ export default function WorkflowApp() {
               setIsAuthenticated(true);
               setPasswordInput('');
               setPasswordError('');
+              // Save trusted device flag so the gate is skipped on future visits
+              try {
+                localStorage.setItem(`cm-trusted-${activeProjectId}`, storedPassword);
+              } catch (err) {
+                // Ignore storage errors
+              }
             } else {
               setPasswordError('Incorrect password. Please try again.');
             }
