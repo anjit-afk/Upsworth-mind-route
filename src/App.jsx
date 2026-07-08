@@ -859,6 +859,15 @@ export default function WorkflowApp() {
           if (!isDefaultProject && activeProj.password) {
             setPasswordEnabled(true);
             setStoredPassword(activeProj.password);
+            // Check trusted device flag - skip password gate if device was previously authenticated
+            try {
+              const trustedHash = localStorage.getItem(`cm-trusted-${activeProj.id}`);
+              if (trustedHash && trustedHash === activeProj.password) {
+                setIsAuthenticated(true);
+              }
+            } catch (err) {
+              // Ignore storage errors
+            }
           }
           // Strip password from default project in storage if present
           const defaultProjIdx = fullyMigrated.findIndex(p => p.id === resolvedDefaultId);
@@ -3286,6 +3295,17 @@ export default function WorkflowApp() {
       setStoredPassword(next.password || '');
       setPasswordEnabled(!!next.password);
       setIsAuthenticated(false);
+      // Check trusted device flag - skip password gate if device was previously authenticated
+      if (next.password) {
+        try {
+          const trustedHash = localStorage.getItem(`cm-trusted-${next.id}`);
+          if (trustedHash && trustedHash === next.password) {
+            setIsAuthenticated(true);
+          }
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
       const meta = loadMeta() || { schemaVersion: 2 };
       saveMeta({ ...meta, activeProjectId: next.id });
       if (isFirebaseConfigured()) saveUserMeta({ activeProjectId: next.id, defaultProjectId }).catch(() => {});
@@ -5586,6 +5606,12 @@ export default function WorkflowApp() {
               setIsAuthenticated(true);
               setPasswordInput('');
               setPasswordError('');
+              // Save trusted device flag so the gate is skipped on future visits
+              try {
+                localStorage.setItem(`cm-trusted-${activeProjectId}`, storedPassword);
+              } catch (err) {
+                // Ignore storage errors
+              }
             } else {
               setPasswordError('Incorrect password. Please try again.');
             }
